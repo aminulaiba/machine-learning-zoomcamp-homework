@@ -13,8 +13,11 @@ dependencies = [
     "matplotlib>=3.11.2",
     "numpy>=2.5.3",
     "pandas>=3.0.6",
+    "pillow==11.3.0",
     "scikit-learn>=1.9.1",
     "seaborn>=0.13.2",
+    "torch==2.9.0+cpu",
+    "torchvision==0.24.0+cpu",
 ]
 
 [project.scripts]
@@ -23,3 +26,16 @@ machine-learning-zoomcamp-homework = "machine_learning_zoomcamp_homework:main"
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]
 build-backend = "uv_build"
+
+
+
+
+
+[[tool.uv.index]]                               # here is another store
+name = "pytorch-cpu"                            # my nickname for it
+url = "https://download.pytorch.org/whl/cpu"    # its address
+explicit = true                                 # only use it when I say so
+
+[tool.uv.sources]                               # which library comes from where
+torch = { index = "pytorch-cpu" }               # get torch from that store
+torchvision = { index = "pytorch-cpu" }         # get torchvision from there too
